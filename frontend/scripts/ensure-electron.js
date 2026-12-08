@@ -10,6 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const { ensureElectronVendor } = require('./vendor-extract');
 
 const FRONTEND_DIR = path.join(__dirname, '..');
 const ELECTRON_DIR = path.join(FRONTEND_DIR, 'node_modules', 'electron');
@@ -27,6 +28,17 @@ function isElectronInstalled() {
 
 function ensureElectronBinary() {
   if (isElectronInstalled()) return true;
+
+  // Сначала пробуем распаковать бинарник из vendor-архивов репозитория —
+  // работает офлайн, без github.com/npmmirror.
+  try {
+    if (ensureElectronVendor()) {
+      console.log('[electron] бинарник распакован из vendor/');
+      return true;
+    }
+  } catch (error) {
+    console.error('[electron] vendor-распаковка не удалась:', error.message);
+  }
 
   if (!fs.existsSync(INSTALL_JS)) {
     console.error('[electron] пакет electron не найден в node_modules — выполните npm install');

@@ -243,6 +243,11 @@ app.whenReady().then(() => {
   console.log('[electron] app ready');
   registerFilesystemIpc();
   registerLinkPreviewIpc();
+  try {
+    require('../scripts/vendor-extract').ensureJdkVendor();
+  } catch (error) {
+    console.error('[vendor] JDK:', error.message);
+  }
   ensureBackendProcess();
   createWindow();
 

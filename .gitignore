@@ -41,8 +41,11 @@ frontend/out/
 frontend/release/
 
 # Portативный JDK (не коммитим — слишком большой)
-jdk/
-backend/jdk/
+/jdk/
+/backend/jdk/
+
+# Локальная копия electron dist (в репо — vendor-архивы)
+el/
 
 # Temporary
 *.tmp
