@@ -1,5 +1,6 @@
 package ru.linkspace.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotNull;
 
 public class ConnectionRequest {
@@ -46,10 +47,12 @@ public class ConnectionRequest {
         this.color = color;
     }
 
+    @JsonProperty("zIndex")
     public Integer getZIndex() {
         return zIndex;
     }
 
+    @JsonProperty("zIndex")
     public void setZIndex(Integer zIndex) {
         this.zIndex = zIndex;
     }

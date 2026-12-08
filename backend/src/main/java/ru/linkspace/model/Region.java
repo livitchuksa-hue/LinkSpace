@@ -1,5 +1,7 @@
 package ru.linkspace.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class Region {
 
     private Long id;
@@ -49,10 +51,12 @@ public class Region {
         this.shape = shape;
     }
 
+    @JsonProperty("zIndex")
     public Integer getZIndex() {
         return zIndex;
     }
 
+    @JsonProperty("zIndex")
     public void setZIndex(Integer zIndex) {
         this.zIndex = zIndex;
     }

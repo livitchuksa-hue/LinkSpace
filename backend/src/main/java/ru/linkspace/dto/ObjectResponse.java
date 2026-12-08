@@ -1,5 +1,6 @@
 package ru.linkspace.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.Instant;
 import ru.linkspace.model.InformationObject;
 
@@ -127,6 +128,7 @@ public class ObjectResponse {
         return preview;
     }
 
+    @JsonProperty("zIndex")
     public Integer getZIndex() {
         return zIndex;
     }

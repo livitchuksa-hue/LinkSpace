@@ -1,5 +1,7 @@
 package ru.linkspace.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class Connection {
 
     private Long id;
@@ -49,10 +51,12 @@ public class Connection {
         this.color = color;
     }
 
+    @JsonProperty("zIndex")
     public Integer getZIndex() {
         return zIndex;
     }
 
+    @JsonProperty("zIndex")
     public void setZIndex(Integer zIndex) {
         this.zIndex = zIndex;
     }
